@@ -1,0 +1,22 @@
+{
+  "status": "PARTIALLY_VERIFIED",
+  "source_review": {
+    "pages": 25,
+    "design_checks": 65,
+    "claim_links": 31,
+    "status": "PASS",
+    "scope": "Source anchors, design constants, arithmetic and code references only."
+  },
+  "checks": {
+    "static_types": "PASS",
+    "lint": "PASS",
+    "format": "PASS",
+    "training_command_help": "PASS",
+    "png_read_and_integrity": "PASS"
+  },
+  "image_review": "An image of manuscript page 4 was decoded and resized. Altering the file caused checksum rejection. No clinical images were used.",
+  "training": {
+    "status": "BLOCKED",
+    "reason": "The current input pipeline requires an external registry, matching images and local model weights. The source paper reports no patient data."
+  }
+}

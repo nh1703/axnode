@@ -1,0 +1,7 @@
+The source manuscript is identified by its title and document SHA-256 digests in claim_to_code.json. No publication venue or release license is inferred.
+
+The architecture reference is Qwen2.5-VL Technical Report, arXiv 2502.13923v1, reference 37 in the manuscript. The installed Transformers package supplies the Qwen2.5-VL architecture, configuration and multimodal processing under Apache License 2.0. Model files and tokenizer assets are supplied separately under their own terms.
+
+The cumulative link follows the ordinal regression family of manuscript reference 55. Decision curve net benefit follows reference 56. DeLong intervals use independent positive and negative placement vectors with half credit for ties.
+
+External dependencies are imported from their respective distributions. Copyright and license notices remain with those distributions. No third-party source tree, pretrained weights, patient data, or manuscript PDF is redistributed here.

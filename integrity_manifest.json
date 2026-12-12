@@ -1,0 +1,137 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "All project files except this manifest. Code lines contain at least one letter or digit.",
+  "modules": 14,
+  "code_lines": 3174,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "6d2853a457a420ba87089462e14f93d03836ce0a5319f066b2d30ca14c22aa47",
+      "bytes": 4418
+    },
+    {
+      "path": "SOURCES.txt",
+      "sha256": "237d276152b8a39e811cb67994b8a9146ee8a22689444b8815e7c00482a9ca04",
+      "bytes": 960
+    },
+    {
+      "path": "claim_to_code.json",
+      "sha256": "5a2ac527952367e456f9dbdda9507aafb94fbc62b48f03abe43a85135f1babb0",
+      "bytes": 13790
+    },
+    {
+      "path": "code/Dockerfile",
+      "sha256": "d2b1d0069f70ee9d98dce5c4f11dd4f4cfd2df430f21418c52bc05945ca6f154",
+      "bytes": 200
+    },
+    {
+      "path": "code/audit.py",
+      "sha256": "0f7b45d2f51639b4275e30e872de886cf4609403a958313d536888d9b8c6e1d6",
+      "bytes": 2451,
+      "code_lines": 63
+    },
+    {
+      "path": "code/balance.py",
+      "sha256": "26cbb6f6ff2b5c8d89c745843909a7624f70a99931157ba034491d4468729afa",
+      "bytes": 11239,
+      "code_lines": 263
+    },
+    {
+      "path": "code/comparisons.py",
+      "sha256": "92c998feadd813fcb7ff2fe791b46b7577c1b42285b520357f5848880068a37b",
+      "bytes": 11474,
+      "code_lines": 263
+    },
+    {
+      "path": "code/design.yaml",
+      "sha256": "d8a4a6aa95af6ef2da5432f36567e483689b8a9c7624861967301eddf38ed28c",
+      "bytes": 798
+    },
+    {
+      "path": "code/documents.py",
+      "sha256": "c7cedd96c7f4623d0953348cd6cc7794b2fd96f8dbbd60f3a7b6cbfbe989d079",
+      "bytes": 9560,
+      "code_lines": 246
+    },
+    {
+      "path": "code/endpoints.py",
+      "sha256": "c4e94d5017872bf4d7a4a0e8bb20d5f20714c812331f9f15b13921dd7283e1d9",
+      "bytes": 9968,
+      "code_lines": 257
+    },
+    {
+      "path": "code/figures.py",
+      "sha256": "e79d3b80ec6f30db1555f3ff307298902ef06425aa3b9b05f4d90658d3a554e9",
+      "bytes": 8105,
+      "code_lines": 192
+    },
+    {
+      "path": "code/fitting.py",
+      "sha256": "b2a2f236484519395bb3b41b23ed7a9845d3a9ca8f6ffd50038def38d228a4ac",
+      "bytes": 10565,
+      "code_lines": 258
+    },
+    {
+      "path": "code/fusion.py",
+      "sha256": "f97ffd59c4beede0fc398be4374435bb078ed0fde47bd0c5e8d41030b90c2c30",
+      "bytes": 8318,
+      "code_lines": 198
+    },
+    {
+      "path": "code/manuscript.py",
+      "sha256": "89779bf1f8b72d4d7def2ed57a00ceebba6ac96b8d72fc4331146a0bec8d4179",
+      "bytes": 16155,
+      "code_lines": 355
+    },
+    {
+      "path": "code/panel.py",
+      "sha256": "cf78161e6e9e25ea995e8072c7905629ac7fdb295f2fe0924a74c62782416993",
+      "bytes": 9891,
+      "code_lines": 232
+    },
+    {
+      "path": "code/pathway.py",
+      "sha256": "bddf1591fb04c510bf502167be5ecf7ed9b3ad6173446bc377d6e6204c2d5c2a",
+      "bytes": 14912,
+      "code_lines": 355
+    },
+    {
+      "path": "code/protocol.py",
+      "sha256": "128890a64eb80b6e37a1701ca5245462a1427d9e4a4119d9017d455ca5a07ee1",
+      "bytes": 5964,
+      "code_lines": 170
+    },
+    {
+      "path": "code/pyproject.toml",
+      "sha256": "0c1119d3e31e1cbe1b084ca35af510f96d32beb7a55174b1766f967f51acd633",
+      "bytes": 185
+    },
+    {
+      "path": "code/registry.py",
+      "sha256": "8344e7ee235c219b8465fa22e337c0c50ed4ae8d12a2f13e8de23ce5500cbf96",
+      "bytes": 7311,
+      "code_lines": 187
+    },
+    {
+      "path": "code/requirements.txt",
+      "sha256": "f081c621163919d38a29dff5ea1a43b496f4db1a77db6b39317552470df83e65",
+      "bytes": 241
+    },
+    {
+      "path": "code/study.py",
+      "sha256": "42896cd1c9a83daaec9447d1d14880521b840f86b20a2aa27ab3146efec76303",
+      "bytes": 5388,
+      "code_lines": 135
+    },
+    {
+      "path": "dataset_urls.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "verification_report.json",
+      "sha256": "734392f1171ea0d38e6a8788fb87f7de0b6ea73c6984316f70497b84713e73ab",
+      "bytes": 753
+    }
+  ]
+}

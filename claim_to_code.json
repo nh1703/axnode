@@ -1,0 +1,503 @@
+{
+  "sha256": "48550e26e7dac349050088eb426cba6c1584836ba6d52c3e7b5c1a4cd92b699e",
+  "source": "Supplied manuscript, 25 pages. Pages 15 and 20 exclude patient-level data.",
+  "interpretation": "Anchors are short PDF locators. Code and checks are relative to code. Source alignment does not certify the reported performance.",
+  "claims": [
+    {
+      "id": "T1",
+      "pages": [
+        3,
+        4,
+        15
+      ],
+      "anchors": [
+        "Table 1 Baseline",
+        "prespecified engine"
+      ],
+      "code": [
+        "registry.py:counts",
+        "registry.py:validate_accrual"
+      ],
+      "scope": "Compare input counts with published site and phase totals. No patient records are distributed."
+    },
+    {
+      "id": "reference",
+      "pages": [
+        16
+      ],
+      "anchors": [
+        "pathological count at the time of surgery"
+      ],
+      "code": [
+        "registry.py:Encounter.burden",
+        "documents.py:read_image"
+      ],
+      "scope": "The postoperative count determines the reference category and is excluded from the preoperative inputs."
+    },
+    {
+      "id": "scope",
+      "pages": [
+        13,
+        14,
+        16
+      ],
+      "anchors": [
+        "prior axillary operation",
+        "recurrent disease"
+      ],
+      "code": [
+        "pathway.py:Screen.reason",
+        "pathway.py:Screen.validate"
+      ],
+      "scope": "Screening rules cover prior operations, recurrence, in situ disease, conversion after systemic therapy and outside scans."
+    },
+    {
+      "id": "partitions",
+      "pages": [
+        17
+      ],
+      "anchors": [
+        "site-stratified five-fold cross-validation"
+      ],
+      "code": [
+        "registry.py:folds",
+        "comparisons.py:OOF.include",
+        "comparisons.py:OOF.collect"
+      ],
+      "scope": "Split within site before expansion. The other cohorts do not participate in training."
+    },
+    {
+      "id": "backbone",
+      "pages": [
+        16,
+        23
+      ],
+      "anchors": [
+        "decoder-only multimodal language model",
+        "Qwen2.5-VL technical report"
+      ],
+      "code": [
+        "fusion.py:Pack",
+        "fusion.py:NodalModel.features"
+      ],
+      "scope": "The cited model family is supported through local weights. The exact release and tuning strategy are unspecified."
+    },
+    {
+      "id": "composition",
+      "pages": [
+        16
+      ],
+      "anchors": [
+        "four documents",
+        "Forty-eight randomized views"
+      ],
+      "code": [
+        "documents.py:Records.__getitem__",
+        "documents.py:sample_sources",
+        "balance.py:audit_views"
+      ],
+      "scope": "48 draws per epoch per training case. Document boundaries, sampling probabilities and acquisition noise are engineering choices."
+    },
+    {
+      "id": "style",
+      "pages": [
+        16
+      ],
+      "anchors": [
+        "abbreviations and template headers"
+      ],
+      "code": [
+        "documents.py:narrative",
+        "documents.py:acquisition"
+      ],
+      "scope": "Training varies headings, terminology, image gain and noise."
+    },
+    {
+      "id": "numeric",
+      "pages": [
+        16
+      ],
+      "anchors": [
+        "units are converted at random"
+      ],
+      "code": [
+        "documents.py:measure",
+        "balance.py:NumericAudit.record"
+      ],
+      "scope": "Millimetres and centimetres, fraction and percent. Error bounds are assumptions."
+    },
+    {
+      "id": "ordinal",
+      "pages": [
+        16
+      ],
+      "anchors": [
+        "cumulative-link model with two cut points"
+      ],
+      "code": [
+        "fusion.py:Cumulative.cuts",
+        "fusion.py:distribution",
+        "fusion.py:ordered_loss"
+      ],
+      "scope": "Engineering logistic link. With qj = sigmoid(risk - cutj), probabilities are (1-q1, q1-q2, q2). Minimize mean negative log probability of the observed stratum. Softplus orders the cuts."
+    },
+    {
+      "id": "site",
+      "pages": [
+        16
+      ],
+      "anchors": [
+        "gradient-reversal layer"
+      ],
+      "code": [
+        "fusion.py:reverse",
+        "fusion.py:NodalModel.forward"
+      ],
+      "scope": "Gradient through the representation equals minus reversal times the site cross entropy gradient. The classifier minimizes cross entropy. No second sign reversal."
+    },
+    {
+      "id": "note",
+      "pages": [
+        7,
+        16
+      ],
+      "anchors": [
+        "note-generation head",
+        "final hidden state"
+      ],
+      "code": [
+        "fusion.py:NodalModel.note_objective",
+        "fusion.py:Pack.__call__"
+      ],
+      "scope": "Causal teacher forcing with token cross entropy. Burden uses the final record state before any note tokens. Targets use visible measurements. No generation service or clinician-authored notes."
+    },
+    {
+      "id": "training",
+      "pages": [
+        16,
+        20
+      ],
+      "anchors": [
+        "training and evaluation code",
+        "per patient per epoch"
+      ],
+      "code": [
+        "fitting.py:Trainer.train_epoch",
+        "fitting.py:Trainer.snapshot",
+        "fitting.py:Trainer.restore"
+      ],
+      "scope": "Engineering objective uses ordinal NLL plus weighted token CE and site CE with reversal. AdamW, gradient clipping, seed, accumulation, precision and duration are unspecified."
+    },
+    {
+      "id": "cuts",
+      "pages": [
+        17
+      ],
+      "anchors": [
+        "80% sensitivity",
+        "85% sensitivity",
+        "down to three decimals"
+      ],
+      "code": [
+        "endpoints.py:select_cut",
+        "comparisons.py:thresholds"
+      ],
+      "scope": "Choose the ceil(goal times events)th largest positive score, floor to three decimals. Report separately from frozen protocol values."
+    },
+    {
+      "id": "T2",
+      "pages": [
+        6,
+        17
+      ],
+      "anchors": [
+        "Table 2 Discrimination",
+        "DeLong intervals"
+      ],
+      "code": [
+        "endpoints.py:placements",
+        "endpoints.py:delong",
+        "endpoints.py:concordance",
+        "comparisons.py:Readout.summary"
+      ],
+      "scope": "Two binary AUCs use tied placements and normal intervals. Ordinal concordance uses expected stratum over pairs with different labels."
+    },
+    {
+      "id": "F1",
+      "pages": [
+        6,
+        17
+      ],
+      "anchors": [
+        "Fig. 1 Discrimination",
+        "ten fixed bins"
+      ],
+      "code": [
+        "endpoints.py:curve",
+        "endpoints.py:calibration",
+        "endpoints.py:reliability",
+        "figures.py:performance"
+      ],
+      "scope": "Logistic intercept and slope on clipped log odds. Ten equal-width bins with absolute error weighted by bin frequency. Unidentified slopes remain null."
+    },
+    {
+      "id": "operating",
+      "pages": [
+        5,
+        17
+      ],
+      "anchors": [
+        "flags per 100",
+        "net benefit"
+      ],
+      "code": [
+        "endpoints.py:operating",
+        "endpoints.py:Table.summarize",
+        "comparisons.py:thresholds_grid",
+        "figures.py:decision_curve"
+      ],
+      "scope": "Scores at or above cut are positive. Net per 100 equals 100 times (TP minus FP times cut divided by one minus cut) divided by n. Wilson intervals are an engineering choice."
+    },
+    {
+      "id": "criterion",
+      "pages": [
+        15
+      ],
+      "anchors": [
+        "above 0.80"
+      ],
+      "code": [
+        "comparisons.py:primary_target"
+      ],
+      "scope": "Check external AUC and whether the lower limit exceeds the fitted comparator. The original nomogram is unavailable."
+    },
+    {
+      "id": "T3",
+      "pages": [
+        7
+      ],
+      "anchors": [
+        "Table 3 Comparison",
+        "Structured gradient-boosted model"
+      ],
+      "code": [
+        "comparisons.py:model_comparison",
+        "comparisons.py:contrast"
+      ],
+      "scope": "Development-fitted logistic proxy, binary ultrasound impression and histogram gradient boosting. Same external records. No original coefficients."
+    },
+    {
+      "id": "T4",
+      "pages": [
+        6,
+        7
+      ],
+      "anchors": [
+        "Table 4 Component",
+        "three independent binaries",
+        "without note-generation head"
+      ],
+      "code": [
+        "protocol.py:Axes",
+        "protocol.py:Protocol.experiment",
+        "fusion.py:class_objective",
+        "study.py:experiment"
+      ],
+      "scope": "Suite covers all rows and two additional axes. Three independent binary losses with normalized sigmoid outputs. Retraining without notes need not preserve AUROC."
+    },
+    {
+      "id": "T5",
+      "pages": [
+        8
+      ],
+      "anchors": [
+        "Table 5 Stability",
+        "paired bootstrap",
+        "biopsy images only"
+      ],
+      "code": [
+        "documents.py:allowed",
+        "comparisons.py:compare",
+        "endpoints.py:paired_bootstrap"
+      ],
+      "scope": "All, no MRI, reports, biopsy images and structured fields. Paired patient resampling. Empty image-only records use the shared prompt."
+    },
+    {
+      "id": "F2",
+      "pages": [
+        8
+      ],
+      "anchors": [
+        "Fig. 2 Stability"
+      ],
+      "code": [
+        "comparisons.py:site_transfer",
+        "figures.py:stability"
+      ],
+      "scope": "Six out-of-fold and two external site AUROCs. Minimum and sample SD require all eight."
+    },
+    {
+      "id": "T6",
+      "pages": [
+        9,
+        17
+      ],
+      "anchors": [
+        "Table 6 Prospective",
+        "74 abstentions"
+      ],
+      "code": [
+        "comparisons.py:prospective",
+        "pathway.py:screening_report",
+        "pathway.py:coverage"
+      ],
+      "scope": "Silent scores only for independent discrimination. Coverage is calculated separately with and without unresolved laterality."
+    },
+    {
+      "id": "F3",
+      "pages": [
+        10
+      ],
+      "anchors": [
+        "Fig. 3 Axillary",
+        "4 to 8 months"
+      ],
+      "code": [
+        "figures.py:management_plot"
+      ],
+      "scope": "Compare observed phase summaries at participating sites."
+    },
+    {
+      "id": "T7",
+      "pages": [
+        11
+      ],
+      "anchors": [
+        "Table 7 Open-label",
+        "adjusting for tumour size"
+      ],
+      "code": [
+        "pathway.py:adjusted_odds",
+        "pathway.py:management",
+        "pathway.py:attribution",
+        "pathway.py:safety_register"
+      ],
+      "scope": "Site indicators, size, categorical grade and laterality. Attribution separates actions and encounters. Requires a separate decision ledger."
+    },
+    {
+      "id": "monitor",
+      "pages": [
+        18
+      ],
+      "anchors": [
+        "100 high-burden events",
+        "2 consecutive months"
+      ],
+      "code": [
+        "pathway.py:monthly_sensitivity"
+      ],
+      "scope": "Retrospective monthly audit of rolling site sensitivity. No automatic action. Months without observations interrupt the streak."
+    },
+    {
+      "id": "T8",
+      "pages": [
+        11,
+        12
+      ],
+      "anchors": [
+        "Table 8 Retrospective",
+        "four-week washout"
+      ],
+      "code": [
+        "panel.py:counterbalance",
+        "panel.py:assemble",
+        "panel.py:fleiss",
+        "panel.py:crossed_intervals"
+      ],
+      "scope": "18 readers, 40 per stratum and three modes. External sampling, crossed bootstrap and Fleiss kappa are defaults. Supplied guideline and band labels are required."
+    },
+    {
+      "id": "note_review",
+      "pages": [
+        12
+      ],
+      "anchors": [
+        "audited on 1,000",
+        "two auditors"
+      ],
+      "code": [
+        "panel.py:note_sample",
+        "panel.py:note_review",
+        "panel.py:cohen"
+      ],
+      "scope": "Sample without replacement. Report exact driver agreement and subset support separately. Labels and usefulness ratings required."
+    },
+    {
+      "id": "drift",
+      "pages": [
+        12
+      ],
+      "anchors": [
+        "two percentage points",
+        "synonym shift"
+      ],
+      "code": [
+        "documents.py:Records.__getitem__",
+        "comparisons.py:prevalence_shift"
+      ],
+      "scope": "Two-point upward shift by label reweighting, then changed report wording and templates. Pure label weighting preserves sensitivity. Joint shift law unavailable."
+    },
+    {
+      "id": "sensitivity",
+      "pages": [
+        18
+      ],
+      "anchors": [
+        "five members",
+        "eight weeks",
+        "six weeks following"
+      ],
+      "code": [
+        "study.py:fit_folds",
+        "comparisons.py:average",
+        "pathway.py:management",
+        "comparisons.py:prospective"
+      ],
+      "scope": "Individual external fold members, eight-week pre-period and first six silent weeks excluded in separate analyses."
+    },
+    {
+      "id": "theory",
+      "pages": [
+        19
+      ],
+      "anchors": [
+        "Proposition 1",
+        "Theorem 1",
+        "Corollary 1"
+      ],
+      "code": [
+        "balance.py:divergence",
+        "balance.py:compare_case_mix"
+      ],
+      "scope": "Only descriptive empirical distances. The text supplies no mathematical bound, constants or proof. The theoretical claims remain unverified."
+    },
+    {
+      "id": "data_provenance",
+      "pages": [
+        15,
+        20
+      ],
+      "anchors": [
+        "No patient record was accessed",
+        "This paper analyses no patient data"
+      ],
+      "code": [
+        "manuscript.py:compare_registry",
+        "manuscript.py:inspect_source",
+        "study.py:experiment"
+      ],
+      "scope": "The source reports aggregate counts and explicitly excludes patient observations. Table comparisons never alter record labels."
+    }
+  ],
+  "title_sha256": "48ddb677ed9ce18d1f8f9f7581e70fd61c725aeda1876e86b85aff25a9293756"
+}

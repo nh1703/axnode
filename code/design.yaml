@@ -1,0 +1,42 @@
+paper:
+  development: {A: 2864, B: 2412, C: 1908, D: 1742, E: 1415, F: 927}
+  external: {G: 1612, H: 1128}
+  silent: {A: 213, D: 214, F: 209}
+  usual: 432
+  open: 846
+  months: 18
+  silent_months: 6
+  folds: 5
+  views: 48
+  any_goal: 0.85
+  high_goal: 0.80
+  any_cut: 0.304
+  high_cut: 0.095
+  sensitivity_floor: 0.70
+  recent_events: 100
+  consecutive_months: 2
+  readers: 18
+  per_class: 40
+  washout_weeks: 4
+  note_sample: 1000
+engineering:
+  seed: 2031
+  weights: weights
+  image_dir: images
+  image_side: 224
+  max_tokens: 4096
+  drop: 0.25
+  size_error: 1.0
+  assay_error: 2.0
+  note_weight: 0.1
+  reversal: 0.15
+  epochs: 3
+  batch: 2
+  accumulate: 4
+  learning_rate: 0.00002
+  weight_decay: 0.01
+  clip: 1.0
+  precision: bf16
+  resamples: 2000
+  activation_recompute: true
+  variant: full
